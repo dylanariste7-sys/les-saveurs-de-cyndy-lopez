@@ -1,0 +1,12 @@
+# The app lives in a subfolder, so all build paths are relative to it.
+[build]
+  base = "Boutique Saveurs Camerounaises"
+  # Install first so the build works even when dependencies were not pre-installed
+  command = "pnpm install --frozen-lockfile && pnpm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 requires Node ^20.19.0 || >=22.12.0
+  NODE_VERSION = "22"
+  # pnpm-lock.yaml uses lockfile v9, which needs pnpm 9+
+  PNPM_VERSION = "10"
